@@ -19,6 +19,7 @@ The cleaning script downloads the public NHANES XPT files from CDC when they are
 - `01_data_cleaning.R`: downloads/merges DEMO_J, SLQ_J, and DPQ_J; validates item codes; creates PHQ-9 and PHQ-8 outcomes; and reproduces the final complete-case sample of 4,201 adults aged 20 years or older.
 - `02_analysis.R`: performs survey-weighted descriptive analysis and adjusted linear/quadratic regression using MEC weights, masked strata, and masked PSUs.
 - `run_all.R`: runs both scripts in order.
+- `NHANES_Final_Project_LaTeX.tex`: LaTeX source for the two-page final report; compile it after running the analysis so that `work/results/adjusted_curve.png` is available.
 
 ## Data sources
 
