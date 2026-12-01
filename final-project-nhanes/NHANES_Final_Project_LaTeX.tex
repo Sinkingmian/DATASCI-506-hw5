@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+
+\usepackage[letterpaper,margin=0.70in,top=0.62in,bottom=0.62in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{navy}{HTML}{183B4E}
+\definecolor{rulegray}{HTML}{A9B2B8}
+\definecolor{lightgray}{HTML}{F2F4F5}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.8pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.10}
+\graphicspath{{../work/results/}{work/results/}}
+
+\titleformat{\section}
+  {\large\bfseries\color{navy}}
+  {}{0pt}{}
+  [\vspace{-2pt}\color{rulegray}\titlerule]
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  justification=raggedright,
+  singlelinecheck=false,
+  skip=3pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\footnotesize NHANES 2017--2018: Sleep and Depressive Symptoms}
+\fancyfoot[R]{\footnotesize \thepage}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{navy} Sleep Duration and Depressive Symptoms in U.S. Adults}\par
+  \vspace{3pt}
+  {\large A Survey-Weighted Analysis of NHANES 2017--2018}\par
+  \vspace{7pt}
+  {\small Statistics Final Project}
+\end{center}
+
+\begin{abstract}
+\noindent
+This study examined whether usual weekday sleep duration was nonlinearly associated with depressive symptom severity among U.S. adults aged 20 years or older. Survey-weighted linear and quadratic regressions were fit to 4,201 complete cases from NHANES 2017--2018. The quadratic sleep term was positive and statistically significant for PHQ-9 score ($p=0.0069$), with the fitted minimum near 8.3 hours. The association remained after removing the PHQ sleep item ($p=0.0146$). These cross-sectional findings support a U-shaped association but do not establish causality.
+\end{abstract}
+
+\section{Introduction}
+
+Sleep and depression are closely related, but the association may not be linear: both short and long sleep have been linked to poorer mental health in prior studies.\textsuperscript{1} This project asks whether usual weekday sleep duration is associated with depressive symptom severity among U.S. adults aged 20 years or older and whether a quadratic model provides evidence of a U-shaped relationship. Depressive symptoms were measured with the nine-item Patient Health Questionnaire (PHQ-9), a validated severity measure.\textsuperscript{2}
+
+\section{Data and Methods}
+
+The 2017--2018 NHANES demographic, sleep, and depression files were merged by respondent sequence number. The merged depression file contained 5,533 adults aged 18 years or older. The analytic sample was restricted to adults aged 20 years or older with valid responses to all nine PHQ items and complete data for weekday sleep duration, age, sex, race/ethnicity, education, family income-to-poverty ratio, and survey-design variables. Of the merged respondents, 5,068 had complete valid PHQ-9 items, 4,204 also had complete sleep and covariate data, and 4,201 remained after excluding refused or unknown education responses.
+
+The outcome was PHQ-9 score (0--27), and the exposure was NHANES-derived usual weekday/workday sleep duration (SLD012). Models adjusted for age, sex, race/ethnicity, education, and income-to-poverty ratio. Survey-weighted linear regressions used MEC weights (WTMEC2YR), masked strata, and masked primary sampling units, as recommended for the depression component.\textsuperscript{3--5} Sleep was centered at seven hours. The nonlinear model added squared centered sleep, evaluated with a design-based Wald test using 15 survey degrees of freedom. A sensitivity analysis used an eight-item score excluding DPQ030, which asks about trouble sleeping or sleeping too much.
+
+\section{Results}
+
+The weighted mean weekday sleep duration was 7.55 hours (SE 0.04), and the weighted mean PHQ-9 score was 3.12 (SE 0.09). In the adjusted linear model, each additional hour of sleep was associated with a 0.119-point lower PHQ-9 score. The quadratic model showed a U-shaped pattern: the squared term was positive and statistically significant ($F=9.78$, $p=0.0069$). The fitted minimum occurred at approximately 8.29 hours.
+
+\begin{table}[h!]
+\centering
+\caption{Survey-weighted descriptive estimates and adjusted sleep coefficients ($n=4{,}201$).}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.05in}rrr@{}}
+\toprule
+Measure or model term & Estimate & 95\% CI or SE & $p$ \\
+\midrule
+Weighted mean weekday sleep (hours) & 7.554 & SE 0.043 & --- \\
+Weighted mean PHQ-9 score & 3.121 & SE 0.087 & --- \\
+Linear model: sleep (per hour) & $-0.119$ & $-0.201,\,-0.037$ & 0.0072 \\
+Quadratic model: sleep at 7 hours & $-0.207$ & $-0.310,\,-0.104$ & 0.0007 \\
+Quadratic model: sleep squared & 0.080 & 0.026, 0.135 & 0.0069 \\
+Sensitivity PHQ-8: sleep squared & 0.064 & 0.015, 0.113 & 0.0146 \\
+\bottomrule
+\end{tabular}
+\vspace{2pt}
+
+\footnotesize\emph{Note.} Regression coefficients are PHQ-score points. In the quadratic model, the linear sleep term is the instantaneous slope at seven hours. Confidence intervals and $p$-values use 15 design degrees of freedom.
+\end{table}
+
+\clearpage
+
+\section{Adjusted Association}
+
+Standardized predictions from the adjusted quadratic model were 3.77 PHQ-9 points at five hours, 2.91 at eight hours, and 3.13 at ten hours. The confidence band widens at the shortest and longest durations, reflecting fewer observations at the extremes.
+
+\begin{figure}[h!]
+\centering
+\includegraphics[width=0.86\textwidth]{adjusted_curve.png}
+\caption{Adjusted predicted PHQ-9 score across usual weekday sleep duration. Predictions average over the observed weighted covariate distribution; the shaded region is a 95\% confidence interval.}
+\end{figure}
+
+\section{Sensitivity Analysis}
+
+Removing DPQ030 from the outcome reduced the scale by one item but did not remove the nonlinear association. The squared sleep term remained positive (0.064; 95\% CI 0.015 to 0.113; $p=0.0146$), and the fitted minimum was approximately 8.00 hours. This makes it less likely that the primary U-shape is only a mechanical consequence of including a sleep-related question in the PHQ-9.
+
+\section{Conclusion and Limitations}
+
+Among complete-case U.S. adults aged 20 years or older in NHANES 2017--2018, weekday sleep duration had a statistically significant U-shaped association with depressive symptom severity after demographic and socioeconomic adjustment. Symptoms were lowest near eight hours and higher at shorter and, more modestly, longer durations. The same pattern persisted when the PHQ sleep item was removed. Because the data are cross-sectional and self-reported, the analysis cannot establish whether sleep affects depression, depression affects sleep, or both are influenced by unmeasured factors. Complete-case selection may also limit generalizability, and estimates at extreme sleep durations are less precise. The findings therefore support an association, not a causal claim.
+
+\section{Reproducibility and References}
+
+\footnotesize
+Analysis code: \url{https://github.com/Sinkingmian/DATASCI-506-hw5/tree/main/final-project-nhanes}
+
+\hangindent=1.2em
+1. Wang S, et al. Relationship between night-sleep duration and risk for depression among middle-aged and older people: a dose-response meta-analysis. \textit{Front Physiol.} 2023;14:1085091. \href{https://doi.org/10.3389/fphys.2023.1085091}{doi:10.3389/fphys.2023.1085091}.
+
+\hangindent=1.2em
+2. Kroenke K, Spitzer RL, Williams JBW. The PHQ-9: validity of a brief depression severity measure. \textit{J Gen Intern Med.} 2001;16:606--613. \href{https://doi.org/10.1046/j.1525-1497.2001.016009606.x}{doi:10.1046/j.1525-1497.2001.016009606.x}.
+
+\hangindent=1.2em
+3. CDC/NCHS. NHANES 2017--2018 Sleep Disorders documentation (SLD012). \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/SLQ_J.htm}.
+
+\hangindent=1.2em
+4. CDC/NCHS. NHANES 2017--2018 Mental Health--Depression Screener documentation. \url{https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/DPQ_J.htm}.
+
+\hangindent=1.2em
+5. CDC/NCHS. NHANES weighting module and analytic guidance. \url{https://wwwn.cdc.gov/nchs/nhanes/tutorials/weighting.aspx}.
+
+\end{document}
