@@ -1,6 +1,6 @@
 # NHANES 2017-2018 Sleep Duration and Depressive Symptoms
 
-This directory contains the reproducible R analysis for a statistics final project examining whether usual weekday sleep duration has a nonlinear association with depressive symptom severity among U.S. adults.
+This directory contains the reproducible R analysis for a statistics final project examining whether usual weekday sleep duration has a nonlinear association with depressive symptom severity among U.S. adults aged 20 years or older.
 
 ## Research question
 
@@ -16,7 +16,7 @@ The cleaning script downloads the public NHANES XPT files from CDC when they are
 
 ## Files
 
-- `01_data_cleaning.R`: downloads/merges DEMO_J, SLQ_J, and DPQ_J; validates item codes; creates PHQ-9 and PHQ-8 outcomes; and reproduces the final complete-case sample of 4,201 adults.
+- `01_data_cleaning.R`: downloads/merges DEMO_J, SLQ_J, and DPQ_J; validates item codes; creates PHQ-9 and PHQ-8 outcomes; and reproduces the final complete-case sample of 4,201 adults aged 20 years or older.
 - `02_analysis.R`: performs survey-weighted descriptive analysis and adjusted linear/quadratic regression using MEC weights, masked strata, and masked PSUs.
 - `run_all.R`: runs both scripts in order.
 
