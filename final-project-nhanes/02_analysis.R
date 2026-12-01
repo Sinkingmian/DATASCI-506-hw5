@@ -120,13 +120,11 @@ p <- ggplot(subset(pred, outcome == "PHQ-9"), aes(sleep_hours, estimate)) +
   geom_line(color = "#1F4E5F", linewidth = 1.05) +
   labs(
     x = "Usual weekday sleep duration (hours)",
-    y = "Adjusted predicted PHQ-9 score",
-    caption = "NHANES 2017-2018; survey-weighted quadratic regression. Shaded band is the 95% CI."
+    y = "Adjusted predicted PHQ-9 score"
   ) +
   theme_minimal(base_size = 11) +
   theme(
-    panel.grid.minor = element_blank(),
-    plot.caption = element_text(hjust = 0, size = 8, color = "#555555")
+    panel.grid.minor = element_blank()
   )
 ggsave("work/results/adjusted_curve.png", p, width = 6.6, height = 4.0, dpi = 300)
 
