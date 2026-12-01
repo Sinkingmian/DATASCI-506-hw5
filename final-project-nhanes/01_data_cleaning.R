@@ -40,7 +40,7 @@ analysis_vars <- c(
   "INDFMPIR", "WTMEC2YR", "SDMVPSU", "SDMVSTRA"
 )
 
-keep <- valid_phq9 & valid_education & complete.cases(dat[analysis_vars])
+keep <- dat$RIDAGEYR >= 20 & valid_phq9 & valid_education & complete.cases(dat[analysis_vars])
 analysis <- dat[keep, c("SEQN", analysis_vars, dpq_items)]
 
 analysis$phq9 <- rowSums(analysis[dpq_items])
